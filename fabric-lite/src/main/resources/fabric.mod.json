@@ -21,7 +21,8 @@
   },
   "mixins": [
     "${mod_id}.mixins.json",
-    "${mod_id}.fabric.mixins.json"
+    "${mod_id}.fabric.mixins.json",
+    "${mod_id}.xaero.mixins.json"
   ],
   "accessWidener": "${mod_id}.accesswidener",
   "depends": {
@@ -29,5 +30,9 @@
     "fabric-api": "*",
     "minecraft": "~${minecraft_version}",
     "java": ">=${java_version}"
+  },
+  "suggests": {
+    "xaeroworldmap": ">=${xaero_worldmap_version}",
+    "xaerominimap": ">=${xaero_minimap_version}"
   }
 }

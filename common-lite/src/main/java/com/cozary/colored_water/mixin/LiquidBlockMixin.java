@@ -1,8 +1,6 @@
 package com.cozary.colored_water.mixin;
 
-import com.cozary.colored_water.block.entity.WaterloggedColorBlockEntity;
 import com.cozary.colored_water.fluids.BaseColorWater;
-import com.cozary.colored_water.fluids.ColorWaterFluid;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
@@ -27,16 +25,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(LiquidBlock.class)
 public abstract class LiquidBlockMixin {
-
-    @Inject(method = "onPlace", at = @At("RETURN"))
-    private void coloredWater$onPlace(BlockState state, Level level, BlockPos blockPosition, BlockState oldState, boolean isMoving, CallbackInfo callbackInfo) {
-        coloredWater$handleFluidUpdate(state, level, blockPosition);
-    }
-
-    @Inject(method = "neighborChanged", at = @At("RETURN"))
-    private void coloredWater$neighborChanged(BlockState state, Level level, BlockPos blockPosition, Block block, @Nullable Orientation orientation, boolean bol, CallbackInfo callbackInfo) {
-        coloredWater$handleFluidUpdate(state, level, blockPosition);
-    }
 
     @Unique
     private static void coloredWater$handleFluidUpdate(BlockState state, Level level, BlockPos blockPosition) {
@@ -67,5 +55,15 @@ public abstract class LiquidBlockMixin {
                 }
             }
         }
+    }
+
+    @Inject(method = "onPlace", at = @At("RETURN"))
+    private void coloredWater$onPlace(BlockState state, Level level, BlockPos blockPosition, BlockState oldState, boolean isMoving, CallbackInfo callbackInfo) {
+        coloredWater$handleFluidUpdate(state, level, blockPosition);
+    }
+
+    @Inject(method = "neighborChanged", at = @At("RETURN"))
+    private void coloredWater$neighborChanged(BlockState state, Level level, BlockPos blockPosition, Block block, @Nullable Orientation orientation, boolean bol, CallbackInfo callbackInfo) {
+        coloredWater$handleFluidUpdate(state, level, blockPosition);
     }
 }

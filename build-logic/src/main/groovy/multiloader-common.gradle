@@ -62,7 +62,10 @@ processResources {
             "forge_loader_version_range"   : forge_loader_version_range,
             'credits'                      : credits,
             'java_version'                 : java_version,
-            'mod_publish_version'          : mod_publish_version
+            'mod_publish_version'          : mod_publish_version,
+            'xaero_lib_version'            : xaero_lib_version,
+            'xaero_worldmap_version'       : xaero_worldmap_version,
+            'xaero_minimap_version'        : xaero_minimap_version
     ]
 
     var jsonExpandProps = expandProps.collectEntries {
@@ -92,6 +95,26 @@ publishing {
             url System.getenv('local_maven_url')
         }
     }
+}
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Xaero's Maven"
+                url = uri('https://chocolateminecraft.com/maven')
+            }
+        }
+        filter {
+            includeGroupAndSubgroups('xaero')
+        }
+    }
+}
+
+dependencies {
+    compileOnly("xaero.lib:xaerolib-common-${minecraft_version}:${xaero_lib_version}")
+    compileOnly("xaero.map:xaeroworldmap-common-${minecraft_version}:${xaero_worldmap_version}")
+    compileOnly("xaero.minimap:xaerominimap-common-${minecraft_version}:${xaero_minimap_version}")
 }
 
 ext.getLatestChangelog = {

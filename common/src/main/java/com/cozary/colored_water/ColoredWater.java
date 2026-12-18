@@ -13,7 +13,7 @@ public class ColoredWater {
     public static final String MOD_ID = "colored_water";
     public static final String MOD_NAME = "Colored Water";
     public static final Logger LOG = LoggerFactory.getLogger(MOD_NAME);
- 
+
     public static void init() {
         ModBlocks.loadClass();
         ModCauldrons.loadClass();

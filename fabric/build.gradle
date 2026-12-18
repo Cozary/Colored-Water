@@ -10,6 +10,11 @@ dependencies {
     minecraft("com.mojang:minecraft:${minecraft_version}")
     implementation("net.fabricmc:fabric-loader:${fabric_loader_version}")
     implementation("net.fabricmc.fabric-api:fabric-api:${fabric_version}")
+    if (findProperty('include_xaero_runtime')?.toBoolean()) {
+        localRuntime("xaero.lib:xaerolib-fabric-${minecraft_version}:${xaero_lib_version}") { transitive = false }
+        localRuntime("xaero.map:xaeroworldmap-fabric-${minecraft_version}:${xaero_worldmap_version}") { transitive = false }
+        localRuntime("xaero.minimap:xaerominimap-fabric-${minecraft_version}:${xaero_minimap_version}") { transitive = false }
+    }
 }
 
 loom {
@@ -57,7 +62,7 @@ sourceSets.configureEach {
 publishMods {
     file = tasks.named('jar').flatMap { it.archiveFile }
     changelog = getLatestChangelog()
-    type = BETA
+    type = STABLE
     modLoaders.add("fabric")
     displayName = "${mod_name}-fabric-${minecraft_version}-${version_fabric}"
     dryRun = dry_run.toBoolean()

@@ -90,6 +90,8 @@ public class ModFluidTypes {
     public static final RegistryObject<FluidType> LUMINOUS_CONDENSE_RED_WATER_TYPE = registerColoredWaterType("luminous_condense_red_water_type", 0xffB02E26);
     public static final RegistryObject<FluidType> LUMINOUS_CONDENSE_WHITE_WATER_TYPE = registerColoredWaterType("luminous_condense_white_water_type", 0xffF9FFFE);
     public static final RegistryObject<FluidType> LUMINOUS_CONDENSE_YELLOW_WATER_TYPE = registerColoredWaterType("luminous_condense_yellow_water_type", 0xffFED83D);
+    private static final Map<Fluid, Supplier<FluidType>> FLUID_TO_TYPE = new IdentityHashMap<>();
+    private static Set<FluidType> ALL_TYPES = null;
 
     private static RegistryObject<FluidType> registerColoredWaterType(String name, int color) {
         return FLUID_TYPES.register(name, () -> new FluidType(createFluidTypeProperties()) {
@@ -121,8 +123,6 @@ public class ModFluidTypes {
                 .density(1024)
                 .viscosity(1024);
     }
-
-    private static final Map<Fluid, Supplier<FluidType>> FLUID_TO_TYPE = new IdentityHashMap<>();
 
     private static synchronized void initMap() {
         if (!FLUID_TO_TYPE.isEmpty()) return;
@@ -270,8 +270,6 @@ public class ModFluidTypes {
         Supplier<FluidType> type = FLUID_TO_TYPE.get(fluid);
         return type != null ? type.get() : WHITE_WATER_TYPE.get();
     }
-
-    private static Set<FluidType> ALL_TYPES = null;
 
     public static boolean isModFluidType(FluidType type) {
         if (type == null) return false;

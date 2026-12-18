@@ -72,7 +72,7 @@ public class ColoredWaterBlockEntity extends BlockEntity {
         }
         if (!(state.getBlock() instanceof ColoredWaterBlock)
                 && !(state.hasProperty(BlockStateProperties.WATERLOGGED)
-                        && state.getValue(BlockStateProperties.WATERLOGGED))
+                && state.getValue(BlockStateProperties.WATERLOGGED))
                 && !state.is(Blocks.BUBBLE_COLUMN)) {
             return null;
         }
@@ -417,7 +417,7 @@ public class ColoredWaterBlockEntity extends BlockEntity {
         boolean isSource = isSourceBlock(state);
         int myBaseColor = this.baseColor != -1 ? this.baseColor
                 : (this.isPlacedByBucket ? this.color
-                        : (state.getBlock() instanceof ColoredWaterBlock ? getStoredColor() : -1));
+                : (state.getBlock() instanceof ColoredWaterBlock ? getStoredColor() : -1));
         int myBaseLum = this.baseLuminosity != -1 ? this.baseLuminosity : (this.isPlacedByBucket ? getLuminosity() : 0);
 
         // Check UP

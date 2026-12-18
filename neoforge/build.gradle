@@ -46,6 +46,19 @@ neoForge {
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+dependencies {
+    if (findProperty('include_xaero_runtime')?.toBoolean()) {
+        localRuntime("xaero.lib:xaerolib-neoforge-${minecraft_version}:${xaero_lib_version}") { transitive = false }
+        localRuntime("xaero.map:xaeroworldmap-neoforge-${minecraft_version}:${xaero_worldmap_version}") { transitive = false }
+        localRuntime("xaero.minimap:xaerominimap-neoforge-${minecraft_version}:${xaero_minimap_version}") { transitive = false }
+    }
+}
+
 // Implement mcgradleconventions loader attribute
 def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
 ['apiElements', 'runtimeElements', 'sourcesElements', 'javadocElements'].each { variant ->
@@ -68,7 +81,7 @@ sourceSets.configureEach {
 publishMods {
     file = tasks.named('jar').flatMap { it.archiveFile }
     changelog = getLatestChangelog()
-    type = BETA
+    type = STABLE
     modLoaders.add("neoforge")
     displayName = "${mod_name}-neoforge-${minecraft_version}-${version_neoforge}"
     dryRun = dry_run.toBoolean()

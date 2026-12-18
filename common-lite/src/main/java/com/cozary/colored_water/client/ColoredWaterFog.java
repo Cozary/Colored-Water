@@ -17,21 +17,8 @@ import org.joml.Vector4f;
 
 public final class ColoredWaterFog {
 
-    public static class FluidFogProperties {
-        public final int color;
-        public final int luminosity;
-        public final boolean condensed;
-        public final BlockPos blockPosition;
-
-        public FluidFogProperties(int color, int luminosity, boolean condensed, BlockPos blockPosition) {
-            this.color = color;
-            this.luminosity = luminosity;
-            this.condensed = condensed;
-            this.blockPosition = blockPosition;
-        }
+    private ColoredWaterFog() {
     }
-
-    private ColoredWaterFog() {}
 
     @Nullable
     public static FluidFogProperties getFogProperties(ClientLevel level, Camera camera) {
@@ -145,5 +132,19 @@ public final class ColoredWaterFog {
         fogData.skyEnd = end;
         fogData.cloudEnd = end;
         return true;
+    }
+
+    public static class FluidFogProperties {
+        public final int color;
+        public final int luminosity;
+        public final boolean condensed;
+        public final BlockPos blockPosition;
+
+        public FluidFogProperties(int color, int luminosity, boolean condensed, BlockPos blockPosition) {
+            this.color = color;
+            this.luminosity = luminosity;
+            this.condensed = condensed;
+            this.blockPosition = blockPosition;
+        }
     }
 }

@@ -51,7 +51,7 @@ public class ColoredWaterClient {
 
             @Override
             public int colorInWorld(BlockState blockState, BlockAndTintGetter blockAndTintGetter,
-                    BlockPos blockPosition) {
+                                    BlockPos blockPosition) {
                 if (blockAndTintGetter != null && blockPosition != null) {
                     BlockEntity blockEntity = blockAndTintGetter.getBlockEntity(blockPosition);
                     if (blockEntity instanceof ColoredWaterCauldronBlockEntity cauldronBlockEntity) {
@@ -77,7 +77,7 @@ public class ColoredWaterClient {
 
                             @Override
                             public int colorInWorld(BlockState blockState, BlockAndTintGetter blockAndTintGetter,
-                                    BlockPos blockPosition) {
+                                                    BlockPos blockPosition) {
                                 if (blockAndTintGetter != null && blockPosition != null) {
                                     BlockEntity blockEntity = blockAndTintGetter.getBlockEntity(blockPosition);
                                     if (blockEntity instanceof ColoredWaterBlockEntity coloredWaterBlockEntity
@@ -109,7 +109,7 @@ public class ColoredWaterClient {
 
             @Override
             public void modifyFogColor(Camera camera, float partialTick, ClientLevel level, int renderDistanceChunks,
-                    float bossColorModifier, Vector4f defaultColor) {
+                                       float bossColorModifier, Vector4f defaultColor) {
                 Vector4f customColor = ColoredWaterFog.getFogColor(camera, partialTick, level, defaultColor);
                 if (customColor != null) {
                     defaultColor.set(customColor.x(), customColor.y(), customColor.z(), customColor.w());
@@ -118,7 +118,7 @@ public class ColoredWaterClient {
 
             @Override
             public void modifyFogRender(Camera camera, FogEnvironment fogEnvironment, float renderDistance,
-                    float partialTick, FogData fogData) {
+                                        float partialTick, FogData fogData) {
                 ColoredWaterFog.modifyFogRender(camera, (ClientLevel) camera.entity().level(), renderDistance, fogData);
             }
         }, ModFluidTypes.COLORED_WATER_TYPE.get());

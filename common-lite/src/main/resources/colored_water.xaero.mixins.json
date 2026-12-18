@@ -1,0 +1,21 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.cozary.colored_water.mixin.compat.xaero",
+  "plugin": "com.cozary.colored_water.mixin.compat.xaero.XaeroMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [],
+  "client": [
+    "worldmap.MapBlockMixin",
+    "worldmap.MapPixelMixin",
+    "worldmap.MapWriterMixin",
+    "minimap.MinimapWriterMixin"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 0
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

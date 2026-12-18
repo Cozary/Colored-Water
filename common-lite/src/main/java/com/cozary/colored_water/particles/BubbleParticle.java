@@ -16,7 +16,7 @@ import org.jetbrains.annotations.Nullable;
 public class BubbleParticle extends SingleQuadParticle {
 
     public BubbleParticle(ClientLevel level, double x, double y, double z, double dx, double dy, double dz,
-            TextureAtlasSprite sprite) {
+                          TextureAtlasSprite sprite) {
         super(level, x, y, z, sprite);
         this.setSize(0.02F, 0.02F);
         this.quadSize = this.quadSize * (this.random.nextFloat() * 0.6F + 0.2F);
@@ -76,7 +76,7 @@ public class BubbleParticle extends SingleQuadParticle {
         @Nullable
         @Override
         public Particle createParticle(ColorParticleOptions options, ClientLevel level, double x, double y, double z,
-                double dx, double dy, double dz, RandomSource random) {
+                                       double dx, double dy, double dz, RandomSource random) {
             BubbleParticle particle = new BubbleParticle(level, x, y, z, dx, dy, dz, this.sprite.get(random));
             particle.setColor(options.color());
             return particle;

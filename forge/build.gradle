@@ -10,7 +10,7 @@ base {
 
 jar {
     manifest {
-        attributes["MixinConfigs"] = "${mod_id}.mixins.json,${mod_id}.forge.mixins.json"
+        attributes["MixinConfigs"] = "${mod_id}.mixins.json,${mod_id}.forge.mixins.json,${mod_id}.xaero.mixins.json"
     }
 }
 
@@ -50,8 +50,18 @@ repositories {
     maven fg.minecraftLibsMaven
 }
 
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
+
 dependencies {
     implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+    if (findProperty('include_xaero_runtime')?.toBoolean()) {
+        localRuntime("xaero.lib:xaerolib-forge-${minecraft_version}:${xaero_lib_version}") { transitive = false }
+        localRuntime("xaero.map:xaeroworldmap-forge-${minecraft_version}:${xaero_worldmap_version}") { transitive = false }
+        localRuntime("xaero.minimap:xaerominimap-forge-${minecraft_version}:${xaero_minimap_version}") { transitive = false }
+    }
 }
 
 // Implement mcgradleconventions loader attribute
@@ -76,7 +86,7 @@ sourceSets.configureEach {
 publishMods {
     file = tasks.named('jar').flatMap { it.archiveFile }
     changelog = getLatestChangelog()
-    type = BETA
+    type = STABLE
     modLoaders.add("forge")
     displayName = "${mod_name}-forge-${minecraft_version}-${version_forge}"
     dryRun = dry_run.toBoolean()

@@ -25,3 +25,15 @@ mandatory = true
 versionRange = "${minecraft_version_range}"
 ordering = "NONE"
 side = "BOTH"
+[[dependencies.${ mod_id }]]
+modId = "xaeroworldmap"
+mandatory = false
+versionRange = "[${xaero_worldmap_version},)"
+ordering = "AFTER"
+side = "CLIENT"
+[[dependencies.${ mod_id }]]
+modId = "xaerominimap"
+mandatory = false
+versionRange = "[${xaero_minimap_version},)"
+ordering = "AFTER"
+side = "CLIENT"

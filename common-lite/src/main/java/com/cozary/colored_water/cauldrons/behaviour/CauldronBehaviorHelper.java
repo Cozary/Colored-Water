@@ -4,7 +4,6 @@ import com.cozary.colored_water.init.ModCauldrons;
 import com.cozary.colored_water.init.ModItems;
 import com.cozary.colored_water.mixin.CauldronInteractionDispatcherInvoker;
 import com.cozary.colored_water.util.ColoredWaterUtil;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.cauldron.CauldronInteractions;
 import net.minecraft.core.component.DataComponents;
@@ -12,19 +11,17 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.DyedItemColor;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.LayeredCauldronBlock;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
 import java.util.function.Supplier;
 
 import static net.minecraft.world.item.BucketItem.getEmptySuccessItem;
@@ -32,40 +29,8 @@ import static net.minecraft.world.level.block.LayeredCauldronBlock.LEVEL;
 
 public final class CauldronBehaviorHelper {
 
-    public record CauldronGroup(
-            DyeColor dyeColor,
-            Supplier<Block> normalCauldron, Supplier<Block> condenseCauldron,
-            Supplier<Block> luminousCauldron, Supplier<Block> luminousCondenseCauldron,
-            Supplier<Item> normalBucket, Supplier<Item> condenseBucket,
-            Supplier<Item> luminousBucket, Supplier<Item> luminousCondenseBucket,
-            CauldronInteraction.Dispatcher normalMap, CauldronInteraction.Dispatcher condenseMap,
-            CauldronInteraction.Dispatcher luminousMap, CauldronInteraction.Dispatcher luminousCondenseMap
-    ) { }
-
     private static final Map<DyeColor, CauldronGroup> GROUPS_BY_COLOR = new EnumMap<>(DyeColor.class);
     private static final List<CauldronGroup> ALL_GROUPS = new ArrayList<>();
-
-    public static CauldronGroup getGroup(DyeColor color) {
-        return GROUPS_BY_COLOR.get(color);
-    }
-
-    private static void put(CauldronInteraction.Dispatcher dispatcher, Item item, CauldronInteraction interaction) {
-        ((CauldronInteractionDispatcherInvoker) dispatcher).coloredWater$put(item, interaction);
-    }
-
-    private static void registerGroup(
-            DyeColor color,
-            Supplier<Block> normalCauldron, Supplier<Block> condenseCauldron,
-            Supplier<Block> luminousCauldron, Supplier<Block> luminousCondenseCauldron,
-            Supplier<Item> normalBucket, Supplier<Item> condenseBucket,
-            Supplier<Item> luminousBucket, Supplier<Item> luminousCondenseBucket,
-            CauldronInteraction.Dispatcher normalMap, CauldronInteraction.Dispatcher condenseMap,
-            CauldronInteraction.Dispatcher luminousMap, CauldronInteraction.Dispatcher luminousCondenseMap
-    ) {
-        CauldronGroup group = new CauldronGroup(color, normalCauldron, condenseCauldron, luminousCauldron, luminousCondenseCauldron, normalBucket, condenseBucket, luminousBucket, luminousCondenseBucket, normalMap, condenseMap, luminousMap, luminousCondenseMap);
-        GROUPS_BY_COLOR.put(color, group);
-        ALL_GROUPS.add(group);
-    }
 
     static {
         registerGroup(DyeColor.WHITE,
@@ -197,6 +162,28 @@ public final class CauldronBehaviorHelper {
                 LuminousCauldronBehavior.LUMINOUS_BLACK_CAULDRON_BEHAVIOR, LuminousCondenseCauldronBehavior.LUMINOUS_CONDENSE_BLACK_CAULDRON_BEHAVIOR);
     }
 
+    public static CauldronGroup getGroup(DyeColor color) {
+        return GROUPS_BY_COLOR.get(color);
+    }
+
+    private static void put(CauldronInteraction.Dispatcher dispatcher, Item item, CauldronInteraction interaction) {
+        ((CauldronInteractionDispatcherInvoker) dispatcher).coloredWater$put(item, interaction);
+    }
+
+    private static void registerGroup(
+            DyeColor color,
+            Supplier<Block> normalCauldron, Supplier<Block> condenseCauldron,
+            Supplier<Block> luminousCauldron, Supplier<Block> luminousCondenseCauldron,
+            Supplier<Item> normalBucket, Supplier<Item> condenseBucket,
+            Supplier<Item> luminousBucket, Supplier<Item> luminousCondenseBucket,
+            CauldronInteraction.Dispatcher normalMap, CauldronInteraction.Dispatcher condenseMap,
+            CauldronInteraction.Dispatcher luminousMap, CauldronInteraction.Dispatcher luminousCondenseMap
+    ) {
+        CauldronGroup group = new CauldronGroup(color, normalCauldron, condenseCauldron, luminousCauldron, luminousCondenseCauldron, normalBucket, condenseBucket, luminousBucket, luminousCondenseBucket, normalMap, condenseMap, luminousMap, luminousCondenseMap);
+        GROUPS_BY_COLOR.put(color, group);
+        ALL_GROUPS.add(group);
+    }
+
     public static void init() {
         for (CauldronGroup group : ALL_GROUPS) {
             setupBucketFillOnEmpty(group);
@@ -235,10 +222,6 @@ public final class CauldronBehaviorHelper {
             } catch (Exception ignored) {
             }
         }
-    }
-
-    private enum Variant {
-        NORMAL, CONDENSED, LUMINOUS, LUMINOUS_CONDENSED
     }
 
     private static void setupBucketFillOnEmpty(CauldronGroup group) {
@@ -528,5 +511,20 @@ public final class CauldronBehaviorHelper {
             case RED -> Items.RED_BANNER;
             case BLACK -> Items.BLACK_BANNER;
         };
+    }
+
+    private enum Variant {
+        NORMAL, CONDENSED, LUMINOUS, LUMINOUS_CONDENSED
+    }
+
+    public record CauldronGroup(
+            DyeColor dyeColor,
+            Supplier<Block> normalCauldron, Supplier<Block> condenseCauldron,
+            Supplier<Block> luminousCauldron, Supplier<Block> luminousCondenseCauldron,
+            Supplier<Item> normalBucket, Supplier<Item> condenseBucket,
+            Supplier<Item> luminousBucket, Supplier<Item> luminousCondenseBucket,
+            CauldronInteraction.Dispatcher normalMap, CauldronInteraction.Dispatcher condenseMap,
+            CauldronInteraction.Dispatcher luminousMap, CauldronInteraction.Dispatcher luminousCondenseMap
+    ) {
     }
 }
